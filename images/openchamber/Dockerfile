@@ -24,12 +24,12 @@ ADD --checksum=sha256:${AQUA_SHA256} --unpack=true \
     /tmp/
 RUN install --mode=0755 /tmp/aqua /usr/local/bin/aqua
 
-FROM oven/bun:1.3.14-slim@sha256:d56a2534ffd262e92c12fd3249d3924d296d97086da773f821d7d0477435ea04 AS source
+FROM oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d AS source
 ARG OPENCHAMBER_VERSION
 
 ADD https://github.com/openchamber/openchamber.git#${OPENCHAMBER_VERSION} /src
 
-FROM oven/bun:1.3.14-slim@sha256:d56a2534ffd262e92c12fd3249d3924d296d97086da773f821d7d0477435ea04 AS deps
+FROM oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d AS deps
 WORKDIR /app
 
 COPY --from=source /src/package.json /src/bun.lock ./
